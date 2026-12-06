@@ -54,22 +54,11 @@
     };
     blueman.enable = true;
 
-    ##    restic.backups.nixos-config = {
-    ##     initialize = true;
-    ##     repository = "/backup/nixos-config-repo";
-    ##     paths = [ "/etc/nixos" ];
-    ##     timerConfig = {
-    ##       OnCalendar = "daily";
-    ##       Persistent = true;
-    ##     };
-    ##    };
-
     pipewire = {
       enable = true;
       alsa.enable = true;
       pulse.enable = true;
       alsa.support32Bit = true;
-      jack.enable = true;
     };
     flatpak = {
       enable = true;
@@ -91,11 +80,7 @@
     hardware.openrgb.enable = true;
     tailscale.enable = true;
     gnome.gnome-keyring.enable = true;
-    nordvpn = {
-      users = ["vikluc0"];
-      enable = true;
-      enableGui = true;
-    };
+    nordvpn.enable = true;
   };
 
   networking = {

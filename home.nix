@@ -9,7 +9,7 @@
   ];
   home.username = "vikluc0";
   home.homeDirectory = "/home/vikluc0";
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 
   qt = {
     enable = true;

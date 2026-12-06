@@ -84,6 +84,7 @@ in {
       thunderbird
       bedrock-on-linux.packages.${pkgs.stdenv.hostPlatform.system}.default
       tack
+      pipewire.jack
 
       kdePackages.okular
       kdePackages.spectacle
