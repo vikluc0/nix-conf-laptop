@@ -85,6 +85,7 @@ in {
       bedrock-on-linux.packages.${pkgs.stdenv.hostPlatform.system}.default
       tack
       pipewire.jack
+      gnupg
 
       kdePackages.okular
       kdePackages.spectacle
