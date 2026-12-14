@@ -55,9 +55,7 @@ in {
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs;
     [
-      neovim
       wget
-      kitty
       bat
       eza
       zoxide
@@ -67,7 +65,6 @@ in {
       vlc
       yt-dlp
       peazip
-      libreoffice
       tailscale
       gparted
       ripgrep

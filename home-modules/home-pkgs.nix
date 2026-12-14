@@ -1,4 +1,8 @@
-{serpantinum, ...}: {
+{
+  serpantinum,
+  pkgs,
+  ...
+}: {
   imports = [
     serpantinum.homeManagerModules.default
     ./kitty.nix
@@ -10,6 +14,10 @@
   programs = {
     fzf.enable = true;
     zoxide.enable = true;
+    libreoffice = {
+      enable = true;
+      package = pkgs.libreoffice-fresh;
+    };
     serpantinum = {
       enable = true;
       systemd.enable = false;
@@ -31,4 +39,10 @@
     ## git commit -m "change"
     ## git push origin main
   };
+
+  home.packages = with pkgs; [
+    hunspell
+    hunspellDicts.en_US
+    hunspellDicts.nl_NL
+  ];
 }
