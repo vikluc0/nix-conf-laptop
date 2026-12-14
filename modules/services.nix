@@ -67,6 +67,10 @@
           name = "flathub";
           location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
         }
+        {
+          name = "flatpark";
+          location = "https://dl.flatpark.org/flatpark.flatpakrepo";
+        }
       ];
       uninstallUnmanaged = true;
     };

@@ -23,6 +23,19 @@
           cp ${sddmWallpaperFile} $out/share/sddm/themes/sddm-astronaut-theme/Backgrounds/${sddmWallpaperName}
         '';
     });
+
+  bedrockOnLinux = bedrock-on-linux.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+    postFixup =
+      (old.postFixup or "")
+      + ''
+        wrapProgram "$out/bin/bedrock-on-linux" \
+          --unset QT_PLUGIN_PATH \
+          --unset QML2_IMPORT_PATH \
+          --unset QTWEBKIT_PLUGIN_PATH \
+          --unset QT_QPA_PLATFORMTHEME \
+          --unset QT_STYLE_OVERRIDE
+      '';
+  });
 in {
   nixpkgs.config.allowUnfree = true;
 
@@ -82,7 +95,7 @@ in {
       ffmpeg
       notesnook
       thunderbird
-      bedrock-on-linux.packages.${pkgs.stdenv.hostPlatform.system}.default
+      bedrockOnLinux
       tack
       pipewire.jack
       gnupg
@@ -127,10 +140,16 @@ in {
       croc
     ]);
 
-  services.flatpak.packages = [
-    "org.vinegarhq.Sober"
-    "com.ktechpit.whatsie"
-  ];
+  services.flatpak.packages =
+    [
+      "org.vinegarhq.Sober"
+      "com.ktechpit.whatsie"
+    ]
+    ++ map (appId: {
+      inherit appId;
+      origin = "flatpark";
+    }) [
+    ];
 
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
