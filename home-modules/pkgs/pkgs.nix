@@ -7,16 +7,17 @@
     serpantinum.homeManagerModules.default
     ./kitty.nix
     ./zsh.nix
-    ./nvim.nix
+    ./nvim/nvim.nix
     ./btop.nix
   ];
 
   programs = {
     fzf.enable = true;
     zoxide.enable = true;
+    firefox.enable = true;
     libreoffice = {
       enable = true;
-      package = pkgs.libreoffice-fresh;
+      package = pkgs.libreoffice;
     };
     serpantinum = {
       enable = true;
